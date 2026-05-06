@@ -1,0 +1,71 @@
+{% extends 'booking/base.html' %}
+
+{% block title %}Admin Dashboard - TurfBooking{% endblock %}
+
+{% block content %}
+<div class="card" style="display: flex; justify-content: space-between; align-items: center;">
+    <div>
+        <h1>Admin Panel</h1>
+        <p style="color: var(--text-dim);">System-wide overview of all turfs and bookings.</p>
+    </div>
+    <a href="{% url 'add_turf' %}" class="btn btn-primary">+ Add New Turf</a>
+</div>
+
+<h2>All Turfs</h2>
+<div class="card">
+    <table style="width: 100%; text-align: left; border-collapse: collapse;">
+        <thead>
+            <tr style="border-bottom: 1px solid var(--glass-border);">
+                <th style="padding: 1rem;">Turf Name</th>
+                <th style="padding: 1rem;">Location</th>
+                <th style="padding: 1rem;">Manager</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for turf in turfs %}
+            <tr style="border-bottom: 1px solid var(--glass-border);">
+                <td style="padding: 1rem;">{{ turf.name }}</td>
+                <td style="padding: 1rem;">{{ turf.location }}</td>
+                <td style="padding: 1rem;">{{ turf.manager.username }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<h2 style="margin-top: 3rem;">All Bookings</h2>
+<div class="card">
+    <table style="width: 100%; text-align: left; border-collapse: collapse;">
+        <thead>
+            <tr style="border-bottom: 1px solid var(--glass-border);">
+                <th style="padding: 1rem;">Turf</th>
+                <th style="padding: 1rem;">Time</th>
+                <th style="padding: 1rem;">Status</th>
+                <th style="padding: 1rem;">User</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for slot in slots %}
+            <tr style="border-bottom: 1px solid var(--glass-border);">
+                <td style="padding: 1rem;">{{ slot.turf.name }}</td>
+                <td style="padding: 1rem;">{{ slot.start_time|date:"M d, H:i" }}</td>
+                <td style="padding: 1rem;">
+                    {% if slot.is_booked %}
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <span style="color: var(--primary);">Booked</span>
+                            <form action="{% url 'cancel_booking' slot.id %}" method="post" style="margin: 0;">
+                                {% csrf_token %}
+                                <button type="submit" class="btn" style="background: rgba(255, 50, 50, 0.1); border: 1px solid rgba(255, 50, 50, 0.2); color: #ff4444; padding: 0.2rem 0.6rem; font-size: 0.8rem; cursor: pointer; border-radius: 0.5rem;">Cancel</button>
+                            </form>
+                        </div>
+                    {% else %}
+                        Available
+                    {% endif %}
+                </td>
+                <td style="padding: 1rem;">{{ slot.booked_by.username|default:"-" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

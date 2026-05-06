@@ -1,0 +1,21 @@
+{% extends 'booking/base.html' %}
+
+{% block title %}Add Turf - TurfBooking{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 2rem auto;">
+    <div class="card">
+        <h1>Add New Turf</h1>
+        <p style="color: var(--text-dim); margin-bottom: 2rem;">Register a new sports turf in the system.</p>
+        
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                <button type="submit" class="btn btn-primary" style="flex: 1;">Create Turf</button>
+                <a href="{% url 'dashboard' %}" class="btn btn-outline" style="text-align: center;">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
